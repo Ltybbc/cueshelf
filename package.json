@@ -1,0 +1,40 @@
+{
+  "name": "cueshelf",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "dev": "concurrently -n api,web -c cyan,magenta \"tsx watch server/index.ts\" \"vite --config web/vite.config.ts\"",
+    "build": "node -e \"import('node:fs').then(fs => fs.rmSync('dist', { recursive: true, force: true }))\" && tsc -p tsconfig.build.json && node -e \"import('node:fs').then(fs => { fs.mkdirSync('dist/server/db', { recursive: true }); fs.copyFileSync('server/db/schema.sql', 'dist/server/db/schema.sql'); })\" && vite build --config web/vite.config.ts",
+    "start": "node dist/server/index.js",
+    "typecheck": "tsc --noEmit && tsc -p web/tsconfig.json --noEmit",
+    "test": "node --import tsx --test \"tests/*.test.ts\"",
+    "check": "npm run typecheck && npm test",
+    "build:win-tray": "node scripts/build-win-launcher.mjs",
+    "package:win": "node scripts/package-win.mjs"
+  },
+  "dependencies": {
+    "@hono/node-server": "^2.1.13",
+    "@hono/zod-validator": "^0.9.1",
+    "hono": "^4.7.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "concurrently": "^10.1.0",
+    "lucide-react": "^1.94.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.19.0",
+    "typescript": "^5.8.0",
+    "vite": "^8.4.4"
+  }
+}

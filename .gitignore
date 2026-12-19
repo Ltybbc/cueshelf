@@ -1,0 +1,16 @@
+node_modules/
+dist/
+web/dist/
+data/
+*.db
+*.db-wal
+*.db-shm
+.env
+.env.*
+exports/
+backups/
+release/
+cueshelf.config.json
+.serena/
+*.html
+!web/index.html

@@ -1,0 +1,20 @@
+services:
+  cueshelf:
+    build: .
+    image: cueshelf:local
+    container_name: cueshelf
+    ports:
+      - "${CUESHELF_HOST:-127.0.0.1}:${CUESHELF_PORT:-8787}:8787"
+    volumes:
+      - "cueshelf_data:/app/data"
+      # Optional bind-mount alternative (run `mkdir -p data && chown 1000:1000 data` on Linux first):
+      # - "./data:/app/data"
+    restart: unless-stopped
+    # Optional: connect to a local Ollama instance running on the host
+    # environment:
+    #   - OLLAMA_BASE_URL=http://host.docker.internal:11434
+    # extra_hosts:
+    #   - "host.docker.internal:host-gateway"
+
+volumes:
+  cueshelf_data:
